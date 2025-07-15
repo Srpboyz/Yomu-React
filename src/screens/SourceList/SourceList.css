@@ -1,0 +1,30 @@
+#source-list {
+    width: 100%;
+}
+
+.source {
+    display: flex;
+    background-color: #2C2C2C;
+    gap: 15px;
+
+    width: 100%;
+
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+
+    align-items: center;
+}
+
+.source:hover {
+    background-color: #3C3C3C;
+    cursor: pointer;
+}
+
+.source img {
+    margin-left: 10px;
+}
+
+.source-name {
+    color: white;
+}

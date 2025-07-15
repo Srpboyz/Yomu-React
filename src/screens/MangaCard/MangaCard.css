@@ -1,0 +1,98 @@
+#manga-card {
+    margin: none;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: #2D2D2D;
+    height: 70px;
+
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+#titlebar h3 {
+    margin: 0;
+}
+
+#titlebar-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+#titlebar-buttons img {
+    width: 24px;
+    height: 24px;
+}
+
+#manga-container {
+    margin: 20px;
+    height: calc(100vh - 70px - 40px);
+}
+
+#manga-details-container {
+    display: flex;
+    gap: 10px;
+    height: 335px;
+}
+
+#manga-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    height: 100%;
+    overflow-y: scroll;
+}
+
+#manga-details>p {
+    margin: 0;
+}
+
+#chapter-header {
+    display: flex;
+    justify-content: space-between;
+    height: 76px;
+}
+
+#chapter-list-container {
+    height: calc(100% - 335px);
+}
+
+.chapter-list {
+    display: flex;
+    flex-direction: column-reverse;
+
+    height: calc(100% - 76px);
+
+    gap: 5px;
+    overflow: scroll;
+}
+
+.flipped {
+    flex-direction: column;
+}
+
+.chapter-item {
+    background-color: #2D2D2D;
+    border-radius: 10px;
+    cursor: pointer;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.chapter-item:hover {
+    background-color: #3D3D3D;
+}
+
+.read>* {
+    color: #888888;
+}
