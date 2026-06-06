@@ -8,7 +8,7 @@ const Library = () => {
     useEffect(() => {
         fetch("/api/library")
             .then((response) => response.json().then(setMangas))
-            .catch(console.log)
+            .catch(console.error)
     }, [])
 
     return (

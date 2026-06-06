@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { NavLink, useParams } from "react-router"
 import { useSelector } from "react-redux"
 import { Chapter, Manga, ReduxState } from "../../types"
+import LoadingIcon from "../../components/LoadingIcon"
 import NotFound from "../NotFound"
 import "./MangaCard.css"
 
@@ -38,7 +39,7 @@ const MangaCard = () => {
     }
 
     if (manga === undefined) {
-        return <h2>Loading...</h2>
+        return <LoadingIcon />
     }
 
     return (
@@ -56,12 +57,12 @@ const MangaCard = () => {
             </div>
             <div id="manga-container">
                 <div id="manga-details-container">
-                    <img src={`/api/manga/${mangaId}/thumbnail`} width={234} height={335} />
+                    <img src={`/api/manga/${mangaId}/thumbnail`} />
                     <div id="manga-details">
-                        <p>Description: {manga.description || "None"}</p>
-                        <p>Author: {manga.author || "None"}</p>
-                        <p>Artist: {manga.artist || "None"}</p>
-                        <p>Source: {source?.name}</p>
+                        <p><strong>Description</strong>: {manga.description || "None"}</p>
+                        <p><strong>Author</strong>: {manga.author || "None"}</p>
+                        <p><strong>Artist</strong>: {manga.artist || "None"}</p>
+                        <p><strong>Source</strong>: {source?.name}</p>
                     </div>
                 </div>
                 <div id="chapter-list-container">
@@ -71,8 +72,8 @@ const MangaCard = () => {
                             <img src="/assets/flip.png" width={32} height={32} />
                         </button>
                     </div>
-                    <div className={`chapter-list ${flipped ? 'flipped' : ''}`}>
-                        {chapters.map((chapter) => {
+                    <div id="chapter-list">
+                        {(flipped ? chapters : chapters.toReversed()).map((chapter) => {
                             return (
                                 <div key={`chapter-item-${chapter.id}`} className={`chapter-item ${chapter.read ? 'read' : ''}`}>
                                     <NavLink to={`/reader/${chapter.id}`}>

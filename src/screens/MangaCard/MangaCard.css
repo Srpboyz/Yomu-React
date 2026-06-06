@@ -40,8 +40,14 @@
 
 #manga-details-container {
     display: flex;
+    align-items: flex-start;
     gap: 10px;
-    height: 335px;
+    height: max(min(335px, calc((70vh - 70px - 40px) / 2)), 100px);
+}
+
+#manga-details-container>img {
+    height: 100%;
+    aspect-ratio: 234 / 335;
 }
 
 #manga-details {
@@ -49,8 +55,9 @@
     flex-direction: column;
     gap: 5px;
 
+    width: 100%;
     height: 100%;
-    overflow-y: scroll;
+    overflow-y: auto;
 }
 
 #manga-details>p {
@@ -61,20 +68,22 @@
     display: flex;
     justify-content: space-between;
     height: 76px;
+    align-items: center;
 }
 
 #chapter-list-container {
-    height: calc(100% - 335px);
+    height: calc(100% - min(335px, calc((70vh - 70px - 40px) / 2)));
 }
 
-.chapter-list {
+#chapter-list {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
+    align-items: top;
 
     height: calc(100% - 76px);
 
     gap: 5px;
-    overflow: scroll;
+    overflow-y: auto;
 }
 
 .flipped {

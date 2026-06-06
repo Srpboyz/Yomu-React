@@ -1,18 +1,26 @@
 #reader {
     height: 100vh;
-    overflow: hidden;
+    overflow: auto;
+    box-sizing: border-box;
 }
 
 #page-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 100vh;
-    overflow: scroll;
+}
+
+.reader-page-container {
+    width: auto;
+}
+
+.reader-page-container-loading {
+    width: 50%;
 }
 
 .reader-page {
-    width: 50%;
+    display: block;
+    width: 100%;
 }
 
 .overlay {

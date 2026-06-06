@@ -16,7 +16,7 @@ function App() {
 	useEffect(() => {
 		fetch('/api/sources')
 			.then(res => res.json().then((sources) => dispatch(setSources(sources))))
-			.catch(console.log)
+			.catch(console.error)
 	}, [])
 
 	return (

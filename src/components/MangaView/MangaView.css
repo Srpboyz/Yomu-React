@@ -12,6 +12,10 @@
     align-items: center;
 }
 
+.manga-view>p {
+    margin-top: 10px;
+}
+
 .manga-view:hover {
     background-color: rgb(78, 78, 78);
 }
@@ -19,6 +23,7 @@
 .manga-view .thumbnail {
     height: 279px;
     width: 195px;
+    border-radius: 10px;
 }
 
 .manga-view .title {

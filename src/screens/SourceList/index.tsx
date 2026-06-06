@@ -9,7 +9,7 @@ const SourceList = () => {
     useEffect(() => {
         fetch("/api/sources")
             .then((response) => response.json().then(setSources))
-            .catch(console.log)
+            .catch(console.error)
     }, [])
 
 
@@ -17,7 +17,7 @@ const SourceList = () => {
         <div id="source-list">
             {sources.map((source) => {
                 return (
-                    <NavLink to={`/source/${source.id}`}>
+                    <NavLink key={source.id} to={`/source/${source.id}`}>
                         <div className="source">
                             <img src={`/api/sources/${source.id}/icon`} width={32} height={32} />
                             <h2 className="source-name">{source.name}</h2>

@@ -9,4 +9,8 @@
 
     padding-top: 10px;
     padding-bottom: 10px;
+
+    height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
 }
