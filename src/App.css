@@ -1,0 +1,37 @@
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.nav {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    gap: 30px;
+    background: #2D2D2D;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 2px solid transparent;
+    color: #888888;
+}
+
+.nav a.active {
+    color: white;
+    border-bottom-color: white;
+}
+
+.main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.page {
+    padding: 0 7px 10px;
+}

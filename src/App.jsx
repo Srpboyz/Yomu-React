@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Link, Outlet, useLocation } from "react-router";
 import { useDispatch } from "react-redux";
 import History from "./screens/History";
 import Library from './screens/Library';
@@ -10,6 +10,37 @@ import SourceList from "./screens/SourceList";
 import SourcePage from "./screens/SourcePage";
 import { setSources } from "./store";
 import './App.css'
+
+
+const Layout = () => {
+	const { pathname } = useLocation()
+	const items = [
+		{ to: "/", label: "Library", active: pathname === "/" },
+		{ to: "/history", label: "History", active: pathname.startsWith("/history") },
+		{ to: "/sources", label: "Sources", active: pathname.startsWith("/source") },
+	]
+
+
+	return (
+		<div className="app">
+			{
+				items.some((tab) => tab.active)
+					? <nav className="nav">
+						{items.map((item) => (
+							<Link key={item.to} to={item.to} className={item.active ? "active" : ""} aria-current={item.active ? "page" : undefined}>
+								{item.label}
+							</Link>
+						))}
+					</nav>
+					: null
+			}
+			<main className="main">
+				<Outlet />
+			</main>
+		</div>
+	)
+}
+
 
 function App() {
 	const dispatch = useDispatch()
@@ -23,13 +54,15 @@ function App() {
 	return (
 		<BrowserRouter>
 			<Routes>
-				<Route path="/" index element={<Library />} />
-				<Route path="/history" element={<History />} />
-				<Route path="/sources" element={<SourceList />} />
-				<Route path="/source/:sourceId" element={<SourcePage />} />
-				<Route path="/manga/:mangaId" element={<MangaCard />} />
-				<Route path="/reader/:chapterId" element={<Reader />} />
-				<Route path="*" element={<NotFound />} />
+				<Route element={<Layout />}>
+					<Route path="/" index element={<Library />} />
+					<Route path="/history" element={<History />} />
+					<Route path="/sources" element={<SourceList />} />
+					<Route path="/source/:sourceId" element={<SourcePage />} />
+					<Route path="/manga/:mangaId" element={<MangaCard />} />
+					<Route path="/reader/:chapterId" element={<Reader />} />
+					<Route path="*" element={<NotFound />} />
+				</Route>
 			</Routes>
 		</BrowserRouter>
 	)
