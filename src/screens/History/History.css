@@ -1,0 +1,42 @@
+#history-list {
+    height: 100vh;
+    padding: 5px 7px 5px 7px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    background-color: #2C2C2C;
+    gap: 15px;
+
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    padding: 15px 15px;
+
+    align-items: center;
+}
+
+.history-item img {
+    width: 45px;
+    height: 65px;
+    object-fit: cover;
+}
+
+.history-item>div {
+    min-width: 0;
+}
+
+.history-item h2 {
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history-item p {
+    margin: 0;
+    color: #777777;
+    font-size: 14px;
+}

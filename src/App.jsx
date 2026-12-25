@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { useDispatch } from "react-redux";
+import History from "./screens/History";
 import Library from './screens/Library';
 import MangaCard from "./screens/MangaCard";
 import NotFound from "./screens/NotFound";
@@ -23,6 +24,7 @@ function App() {
 		<BrowserRouter>
 			<Routes>
 				<Route path="/" index element={<Library />} />
+				<Route path="/history" element={<History />} />
 				<Route path="/sources" element={<SourceList />} />
 				<Route path="/source/:sourceId" element={<SourcePage />} />
 				<Route path="/manga/:mangaId" element={<MangaCard />} />
