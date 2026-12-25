@@ -1,6 +1,7 @@
 import { useEffect, useState, memo } from "react";
 import { useParams } from "react-router"
 import { useSelector } from "react-redux"
+import LoadingIcon from "../../components/LoadingIcon";
 import MangaList from "../../components/MangaList";
 import { Manga, ReduxState } from "../../types";
 import NotFound from "../NotFound"
@@ -34,23 +35,18 @@ const SourcePage = () => {
 
             }))
             .catch((_e) => {
-                setMangas(currentMangas => {
-                    if (currentMangas.length === 0) {
-                        return [];
-                    }
-
-                    return currentMangas;
-                });
+                setMangas(currentMangas => currentMangas.length === 0 ? [] : currentMangas);
                 setCanLoadMore(false);
             })
-            .finally(() => {
-                setLoading(false)
-            })
+            .finally(() => setLoading(false))
         setLoading(true)
     }
 
     return (
-        <MangaList mangas={mangas} onEndReached={() => { if (mangas.length !== 0) setPage(page + 1) }} />
+        <>
+            {page === 1 && isLoading ? <LoadingIcon /> : null}
+            <MangaList mangas={mangas} onEndReached={() => { if (mangas.length !== 0) setPage(page + 1) }} />
+        </>
     )
 }
 

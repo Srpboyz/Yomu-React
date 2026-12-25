@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import "./SourceList.css"
 import { Source } from "../../types"
 import { NavLink } from "react-router"
+import "./SourceList.css"
 
 const SourceList = () => {
     const [sources, setSources] = useState<Source[]>([])
