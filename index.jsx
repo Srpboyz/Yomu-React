@@ -1,10 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import AppContainer from './src/AppContainer.js'
+import { Provider } from "react-redux";
+import { store } from "./src/store";
+import App from './src/App';
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <AppContainer />
+        <Provider store={store}>
+            <App />
+        </Provider>
     </StrictMode>,
 )

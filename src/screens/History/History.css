@@ -40,3 +40,28 @@
     color: #777777;
     font-size: 14px;
 }
+
+/* CSS for phones */
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
+    #history-list {
+        height: 100%;
+    }
+
+    .history-item {
+        gap: 12px;
+        padding: 10px 12px;
+    }
+
+    .history-item img {
+        flex: none;
+    }
+
+    .history-item h2 {
+        font-size: 17px;
+    }
+
+    .history-item p {
+        font-size: 13px;
+    }
+}

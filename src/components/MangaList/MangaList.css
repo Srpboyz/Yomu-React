@@ -14,3 +14,17 @@
     overflow-y: auto;
     box-sizing: border-box;
 }
+
+/* CSS for phones */
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
+    .manga-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        align-content: start;
+        align-items: start;
+        gap: 6px;
+        height: 100%;
+        padding: 8px;
+    }
+}

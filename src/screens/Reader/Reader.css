@@ -71,3 +71,47 @@ button {
 input {
     width: 100%;
 }
+
+/* CSS for phones */
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
+    #reader {
+        height: 100%;
+    }
+
+    .overlay-top {
+        gap: 4px;
+        height: auto;
+        min-height: 55px;
+    }
+
+    .overlay-top h3 {
+        flex: 1;
+        min-width: 0;
+        margin: 6px 0;
+        font-size: 15px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .overlay-top button {
+        flex: none;
+        width: 48px;
+        height: 48px;
+    }
+
+    .overlay-bottom {
+        box-sizing: border-box;
+        width: calc(100% - 24px);
+        bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .overlay-bottom input {
+        min-width: 0;
+        height: 44px;
+    }
+
+    .reader-page-container {
+        width: 100%;
+    }
+}

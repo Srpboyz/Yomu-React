@@ -24,9 +24,40 @@
     height: 279px;
     width: 195px;
     border-radius: 10px;
+    object-fit: cover;
 }
 
 .manga-view .title {
     color: rgb(221, 221, 221);
     text-align: center;
+}
+
+/* CSS for phones */
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
+    .manga-view {
+        width: auto;
+        height: auto;
+        padding: 4px;
+    }
+
+    .manga-view>div,
+    .manga-view .thumbnail {
+        width: 100%;
+    }
+
+    .manga-view .thumbnail {
+        height: auto;
+        aspect-ratio: 195 / 279;
+    }
+
+    .manga-view>p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        margin: 6px 0 4px;
+        font-size: 14px;
+        line-height: 1.3;
+    }
 }

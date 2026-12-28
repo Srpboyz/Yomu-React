@@ -1,3 +1,9 @@
+#root {
+    height: 100vh;
+    height: 100dvh;
+}
+
+
 .app {
     display: flex;
     flex-direction: column;
@@ -7,9 +13,18 @@
 .nav {
     display: flex;
     flex: none;
+    align-items: center;
     justify-content: center;
+    position: relative;
     gap: 30px;
     background: #2D2D2D;
+}
+
+.nav img {
+    position: absolute;
+    left: 12px;
+    height: 20px;
+    cursor: pointer;
 }
 
 .nav a {
@@ -34,4 +49,40 @@
 
 .page {
     padding: 0 7px 10px;
+}
+
+
+#source-list,
+#history-list,
+#manga-card,
+#reader,
+#not-found-content-holder,
+.manga-list,
+.loading-icon-container {
+    height: 100%;
+}
+
+/* Desktop only, so the phone layout of the manga page is not overridden */
+@media (not (max-width: 600px)) and (not ((max-height: 500px) and (pointer: coarse))) {
+    #manga-container {
+        height: calc(100% - 70px - 40px);
+    }
+}
+
+/* CSS for phones */
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
+    .nav {
+        gap: clamp(16px, 7vw, 30px);
+    }
+
+    .nav img {
+        box-sizing: content-box;
+        left: 0;
+        padding: 12px;
+    }
+
+    .nav a {
+        padding: 0 4px;
+    }
 }

@@ -7,3 +7,11 @@
     height: 100vh;
     gap: 5px;
 }
+
+/* CSS for phones */
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
+    #not-found-content-holder {
+        height: 100%;
+    }
+}

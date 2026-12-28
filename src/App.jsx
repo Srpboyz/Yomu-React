@@ -8,6 +8,7 @@ import NotFound from "./screens/NotFound";
 import Reader from "./screens/Reader"
 import SourceList from "./screens/SourceList";
 import SourcePage from "./screens/SourcePage";
+import { sse } from "./sse";
 import { setSources } from "./store";
 import './App.css'
 
@@ -26,6 +27,7 @@ const Layout = () => {
 			{
 				items.some((tab) => tab.active)
 					? <nav className="nav">
+						<img src="/assets/previous.png" alt="Back" onClick={() => window.history.back()} />
 						{items.map((item) => (
 							<Link key={item.to} to={item.to} className={item.active ? "active" : ""} aria-current={item.active ? "page" : undefined}>
 								{item.label}

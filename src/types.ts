@@ -22,6 +22,12 @@ export interface Source {
     rate_limit: { rate: number; per: number; unit: string }
 }
 
+export interface Category {
+    id: number;
+    name: string;
+    mangas: Manga[]
+}
+
 export interface Manga {
     id: number;
     source: number;
@@ -49,7 +55,6 @@ export interface MangaHistory {
     manga: Manga;
     opened: number;
 }
-
 
 export enum ReaderDirection {
     Vertical = "Vertical",

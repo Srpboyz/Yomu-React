@@ -105,3 +105,102 @@
 .read>* {
     color: #888888;
 }
+
+/* CSS for phones */
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
+
+    /* Scroll the whole page instead of squeezing two small scroll areas */
+    #manga-card {
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    #titlebar {
+        gap: 8px;
+        height: auto;
+        min-height: 56px;
+        padding: 6px 6px 6px 12px;
+    }
+
+    #titlebar h2 {
+        min-width: 0;
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    #titlebar-buttons {
+        flex: none;
+        gap: 0;
+    }
+
+    #titlebar-buttons button,
+    #chapter-header button {
+        width: 44px;
+        height: 44px;
+    }
+
+    #manga-container {
+        height: auto;
+        margin: 12px;
+    }
+
+    /* Cover floats so the description wraps around and under it */
+    #manga-details-container {
+        display: flow-root;
+        height: auto;
+    }
+
+    #manga-details-container>img {
+        float: left;
+        width: min(36%, 150px);
+        height: auto;
+        object-fit: cover;
+        margin: 0 12px 6px 0;
+    }
+
+    #manga-details {
+        display: block;
+        height: auto;
+        overflow: visible;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    #manga-details>p {
+        margin-bottom: 6px;
+    }
+
+    #chapter-list-container,
+    #chapter-list {
+        height: auto;
+    }
+
+    #chapter-list {
+        overflow: visible;
+    }
+
+    #chapter-header {
+        height: 56px;
+    }
+
+    #chapter-header h2 {
+        font-size: 20px;
+    }
+
+    .chapter-item a {
+        display: block;
+        padding: 10px 0;
+    }
+
+    .chapter-item h4,
+    .chapter-item p {
+        margin: 0;
+    }
+
+    .chapter-item p {
+        font-size: 13px;
+    }
+}

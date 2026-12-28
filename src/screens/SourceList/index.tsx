@@ -1,17 +1,10 @@
-import { useEffect, useState } from "react"
-import { Source } from "../../types"
+import { useSelector } from "react-redux";
 import { NavLink } from "react-router"
+import { ReduxState } from "../../types"
 import "./SourceList.css"
 
 const SourceList = () => {
-    const [sources, setSources] = useState<Source[]>([])
-
-    useEffect(() => {
-        fetch("/api/sources")
-            .then((response) => response.json().then(setSources))
-            .catch(console.error)
-    }, [])
-
+    const sources = useSelector((state: ReduxState) => state.sources)
 
     return (
         <div id="source-list">
